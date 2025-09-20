@@ -30,7 +30,7 @@ export default function TestPage({ params }: TestPageProps) {
     },
     onSuccess: (session) => {
       setSessionId(session.id);
-      if (session.testType === 'triplets') {
+      if (session.testType === 'triplets' && !session.tripletsMode) {
         setShowModeSelection(true);
       } else {
         generateQuestionMutation.mutate(session.id);
@@ -116,7 +116,7 @@ export default function TestPage({ params }: TestPageProps) {
   };
 
   // Show loading state
-  if (startTestMutation.isPending || !session || !currentQuestion || Object.keys(session).length === 0) {
+  if (startTestMutation.isPending || (!session && !showModeSelection) || (!currentQuestion && !showModeSelection)) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-background via-secondary/30 to-accent/20 flex items-center justify-center">
         <Card className="bg-card border border-border rounded-lg p-8 text-center">
