@@ -33,7 +33,7 @@ export default function ResultsPage({ params }: ResultsPageProps) {
   }
 
   const { session, percentage, duration } = results;
-  const config = testConfigs[session.testType];
+  const config = testConfigs[session.testType as keyof typeof testConfigs];
   const performance = getPerformanceMessage(percentage);
 
   const handleRetakeTest = () => {
